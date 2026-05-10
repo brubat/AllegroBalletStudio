@@ -1,0 +1,1819 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Allegro Ballet Studio · Las Arenas, Getxo</title>
+<meta name="description" content="Escuela de ballet clásico y danza contemporánea en Las Arenas (Getxo). Desde 4 años hasta adultas. Syllabus RAD, cross-training contemporáneo, dos recitales al año." />
+<meta name="theme-color" content="#0d0d0d" />
+<meta property="og:title" content="Allegro Ballet Studio" />
+<meta property="og:description" content="Una pequeña escuela de ballet clásico y danza contemporánea en Las Arenas (Getxo)." />
+<meta property="og:type" content="website" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='50' fill='%230d0d0d'/%3E%3Ctext x='50' y='70' font-family='serif' font-style='italic' font-size='62' font-weight='300' text-anchor='middle' fill='%23f5f1ea'%3EA%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #0d0d0d;
+    --paper: #f5f1ea;
+    --paper-warm: #ebe4d8;
+    --accent: #d97757;
+    --accent-deep: #b85a3d;
+    --sage: #5b6b4f;
+    --rose: #e8b8a8;
+    --pad: 40px;
+    --section: 120px;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --reveal-delay: 0ms;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  html, body { background: var(--paper); color: var(--ink); }
+  body {
+    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.55;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; border: none; background: none; cursor: pointer; color: inherit; }
+  .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; letter-spacing: 0.02em; font-size: 12px; }
+  .serif { font-family: 'Fraunces', serif; }
+
+  ::selection { background: var(--accent); color: var(--paper); }
+
+  /* ---------- Custom cursor on hero ---------- */
+  .cursor-glow {
+    position: fixed; pointer-events: none;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(217,119,87,0.18) 0%, transparent 60%);
+    transform: translate(-50%, -50%);
+    z-index: 1;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    mix-blend-mode: screen;
+    will-change: transform;
+  }
+
+  /* ---------- Layout primitives ---------- */
+  .container { max-width: 1320px; margin: 0 auto; padding: 0 var(--pad); }
+  .section { padding: var(--section) 0; position: relative; }
+
+  /* ---------- Type system ---------- */
+  h1, h2, h3, h4 { font-family: 'Fraunces', serif; font-weight: 400; letter-spacing: -0.02em; }
+  .display {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(64px, 11vw, 180px);
+    line-height: 0.88;
+    letter-spacing: -0.04em;
+    font-weight: 300;
+    font-variation-settings: "opsz" 144;
+  }
+  .display em { font-style: italic; font-weight: 400; color: var(--accent); }
+  h2.section-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(40px, 6vw, 88px);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    font-weight: 300;
+    font-variation-settings: "opsz" 144;
+  }
+  h2.section-title em { font-style: italic; color: var(--accent); }
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .eyebrow::before {
+    content: ''; width: 8px; height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulse 2.4s var(--ease) infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.6); opacity: 0.4; }
+  }
+
+  /* ---------- Reveal animations ---------- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 1s var(--ease-out), transform 1s var(--ease-out);
+    transition-delay: var(--reveal-delay);
+  }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+
+  .word-reveal { display: inline-block; overflow: hidden; }
+  .word-reveal > span {
+    display: inline-block;
+    transform: translateY(110%);
+    transition: transform 1.2s var(--ease-out);
+    transition-delay: var(--reveal-delay);
+  }
+  .word-reveal.in > span { transform: translateY(0); }
+
+  .img-reveal { position: relative; overflow: hidden; }
+  .img-reveal::after {
+    content: ''; position: absolute; inset: 0;
+    background: var(--paper);
+    transform-origin: bottom;
+    transition: transform 1.4s var(--ease-out);
+    z-index: 5;
+  }
+  .img-reveal.in::after { transform: scaleY(0); }
+  .img-reveal img {
+    transform: scale(1.2);
+    transition: transform 1.8s var(--ease-out);
+  }
+  .img-reveal.in img { transform: scale(1); }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-flex; align-items: center; gap: 12px;
+    padding: 18px 28px;
+    border-radius: 999px;
+    font-size: 15px; font-weight: 500;
+    font-family: 'Inter', sans-serif;
+    transition: all 0.4s var(--ease);
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .btn::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: var(--accent-deep);
+    transform: translateY(101%);
+    transition: transform 0.5s var(--ease);
+    z-index: -1;
+  }
+  .btn:hover::before { transform: translateY(0); }
+  .btn-primary { background: var(--ink); color: var(--paper); }
+  .btn-primary:hover { color: var(--paper); }
+  .btn-primary::before { background: var(--accent); }
+  .btn-primary:hover { color: var(--ink); }
+  .btn-outline { border: 1px solid currentColor; color: var(--ink); }
+  .btn-outline::before { background: var(--ink); }
+  .btn-outline:hover { color: var(--paper); border-color: var(--ink); }
+  .btn-outline-light { border: 1px solid rgba(245,241,234,0.4); color: var(--paper); }
+  .btn-outline-light::before { background: var(--paper); }
+  .btn-outline-light:hover { color: var(--ink); border-color: var(--paper); }
+  .btn .arr {
+    display: inline-block;
+    transition: transform 0.4s var(--ease);
+  }
+  .btn:hover .arr { transform: translateX(4px); }
+
+  /* ---------- Top bar ---------- */
+  .topbar {
+    background: var(--ink); color: var(--paper);
+    font-size: 12px; line-height: 1;
+    padding: 12px 0;
+    overflow: hidden;
+  }
+  .topbar .row { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+  .topbar .scroll-band {
+    display: flex; gap: 48px; align-items: center;
+    white-space: nowrap;
+    animation: drift 50s linear infinite;
+  }
+  .topbar .scroll-band span { font-family: 'JetBrains Mono', monospace; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.85; font-size: 11px; }
+  .topbar .scroll-band .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
+  @keyframes drift { from { transform: translateX(0) } to { transform: translateX(-50%) } }
+  .topbar .lang { display: flex; gap: 2px; flex-shrink: 0; padding-left: 24px; border-left: 1px solid rgba(245,241,234,0.15); }
+  .topbar .lang button { padding: 4px 8px; opacity: 0.45; font-size: 11px; font-family: 'JetBrains Mono', monospace; letter-spacing: 0.08em; text-transform: uppercase; transition: opacity 0.2s; }
+  .topbar .lang button:hover { opacity: 0.8; }
+  .topbar .lang button.active { opacity: 1; color: var(--accent); }
+
+  /* ---------- Nav ---------- */
+  nav.main {
+    background: rgba(245,241,234,0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(13,13,13,0.06);
+    position: sticky; top: 0; z-index: 50;
+  }
+  nav.main .row {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 84px;
+  }
+  .logo {
+    display: flex; align-items: center; gap: 12px;
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: 26px;
+    letter-spacing: -0.02em;
+  }
+  .logo .mark {
+    width: 44px; height: 44px;
+    background: var(--ink); color: var(--paper);
+    border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 28px;
+    flex-shrink: 0;
+    transition: transform 0.5s var(--ease);
+  }
+  .logo:hover .mark { transform: rotate(-12deg) scale(1.05); }
+  .logo .word em { font-style: italic; color: var(--accent); }
+  .nav-links { display: flex; gap: 32px; align-items: center; }
+  .nav-links a { font-size: 14px; font-weight: 400; position: relative; padding: 6px 0; }
+  .nav-links a::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: 0;
+    height: 1px; background: var(--ink);
+    transform: scaleX(0); transform-origin: right;
+    transition: transform 0.4s var(--ease);
+  }
+  .nav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
+  .nav-cta { display: flex; gap: 12px; align-items: center; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    background: var(--paper);
+    padding: 80px 0 0;
+    position: relative; overflow: hidden;
+    min-height: calc(100vh - 84px - 36px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    isolation: isolate;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .hero-bg img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: var(--hero-img-pos, center 30%);
+    filter: var(--hero-img-filter, none);
+    opacity: var(--hero-img-opacity, 0.55);
+    mix-blend-mode: var(--hero-img-blend, multiply);
+    transform: scale(var(--hero-img-scale, 1.04));
+    transition: opacity 0.6s var(--ease), filter 0.6s var(--ease);
+  }
+  .hero-bg::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg,
+      color-mix(in oklab, var(--paper) 70%, transparent) 0%,
+      color-mix(in oklab, var(--paper) 35%, transparent) 45%,
+      color-mix(in oklab, var(--paper) 80%, transparent) 100%);
+    pointer-events: none;
+  }
+  body.hero-bg-off .hero-bg { display: none; }
+  .hero-inner {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding: 40px 0;
+    position: relative;
+    z-index: 2;
+  }
+  .hero-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    align-items: center;
+    position: relative;
+  }
+  .hero-eyebrow {
+    margin-bottom: 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .hero-eyebrow .meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    opacity: 0.6;
+    display: flex; gap: 24px;
+  }
+  .hero-display {
+    position: relative;
+  }
+  .hero-display .l1, .hero-display .l2 { display: block; }
+  .hero-display .l2 { padding-left: clamp(40px, 12vw, 220px); }
+  .hero-bottom {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 60px;
+    align-items: end;
+    padding: 56px 0 60px;
+    position: relative;
+    z-index: 2;
+    border-top: 1px solid rgba(13,13,13,0.1);
+    margin-top: 64px;
+    padding-top: 32px;
+  }
+  .hero-lede {
+    max-width: 420px;
+    font-size: 17px;
+    line-height: 1.55;
+    color: rgba(13,13,13,0.75);
+  }
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+  }
+  .hero-stats .stat .num {
+    font-family: 'Fraunces', serif;
+    font-size: 56px;
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    font-variation-settings: "opsz" 144;
+  }
+  .hero-stats .stat .num em { color: var(--accent); font-style: italic; }
+  .hero-stats .stat .lbl {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 8px;
+    opacity: 0.6;
+  }
+  .hero-ctas {
+    display: flex;
+    gap: 12px;
+    justify-self: end;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  /* Marquee strip */
+  .strip {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 22px 0;
+    overflow: hidden;
+    border-top: 1px solid var(--ink);
+  }
+  .strip .track {
+    display: flex; gap: 56px; align-items: center;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 36px;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    animation: drift 60s linear infinite;
+    will-change: transform;
+  }
+  .strip .track .star {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 28px; height: 28px;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+  .strip:hover .track { animation-play-state: paused; }
+
+  /* ---------- About ---------- */
+  .about { background: var(--paper); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .about-text { position: sticky; top: 120px; }
+  .about-text p.body {
+    font-family: 'Fraunces', serif;
+    font-size: 24px;
+    line-height: 1.4;
+    margin-top: 32px;
+    font-weight: 300;
+    letter-spacing: -0.01em;
+    font-variation-settings: "opsz" 72;
+  }
+  .about-text p.body em { font-style: italic; color: var(--accent); }
+  .about-text .body-small {
+    font-size: 16px;
+    margin-top: 24px;
+    color: rgba(13,13,13,0.7);
+    line-height: 1.6;
+  }
+  .image-stack {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .image-stack .ph {
+    aspect-ratio: 3/4;
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px;
+  }
+  .image-stack .ph:nth-child(2) { margin-top: 80px; }
+  .image-stack .ph:nth-child(3) { margin-top: -40px; }
+  .image-stack .ph img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 1.2s var(--ease);
+  }
+  .image-stack .ph:hover img { transform: scale(1.05); }
+
+  /* ---------- Classes (gallery scroll) ---------- */
+  .classes { background: var(--paper-warm); padding: var(--section) 0; }
+  .classes-head {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: end;
+    margin-bottom: 64px;
+  }
+  .classes-head p { color: rgba(13,13,13,0.7); font-size: 17px; line-height: 1.6; max-width: 400px; }
+  .classes-head .right { text-align: right; align-self: end; }
+  .filter-row {
+    display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 40px;
+    border: 1px solid rgba(13,13,13,0.12);
+    border-radius: 999px;
+    padding: 4px;
+    width: fit-content;
+  }
+  .chip {
+    padding: 10px 20px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.3s var(--ease);
+    color: rgba(13,13,13,0.6);
+  }
+  .chip:hover { color: var(--ink); }
+  .chip.active { background: var(--ink); color: var(--paper); }
+
+  .class-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 24px;
+  }
+  .class-card {
+    grid-column: span 4;
+    cursor: pointer;
+    position: relative;
+  }
+  .class-card.feature { grid-column: span 8; }
+  .class-card.tall { grid-row: span 2; }
+  .class-card .img {
+    aspect-ratio: 3/4;
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px;
+    background: #1a1a1a;
+  }
+  .class-card.feature .img { aspect-ratio: 16/10; }
+  .class-card .img img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 1.4s var(--ease), filter 0.6s var(--ease);
+  }
+  .class-card:hover .img img { transform: scale(1.06); }
+  .class-card .img::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 50%, rgba(0,0,0,0.4) 100%);
+    opacity: 0.6;
+    transition: opacity 0.4s var(--ease);
+  }
+  .class-card:hover .img::after { opacity: 0.85; }
+  .class-card .age {
+    position: absolute; left: 16px; top: 16px;
+    font-family: 'JetBrains Mono', monospace;
+    background: var(--paper); color: var(--ink);
+    padding: 6px 12px; font-size: 11px; letter-spacing: 0.1em;
+    border-radius: 999px;
+    z-index: 2;
+  }
+  .class-card .img-overlay {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    padding: 24px;
+    color: var(--paper);
+    z-index: 2;
+  }
+  .class-card .img-overlay .title {
+    font-family: 'Fraunces', serif;
+    font-size: 32px;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    font-variation-settings: "opsz" 144;
+  }
+  .class-card .img-overlay .title em { font-style: italic; color: var(--accent); }
+  .class-card.feature .img-overlay .title { font-size: 56px; }
+  .class-card .img-overlay .desc {
+    font-size: 14px;
+    margin-top: 8px;
+    opacity: 0.85;
+    max-width: 360px;
+    line-height: 1.5;
+    transform: translateY(8px);
+    opacity: 0;
+    transition: all 0.5s var(--ease);
+  }
+  .class-card:hover .img-overlay .desc { transform: translateY(0); opacity: 0.9; }
+  .class-card .img-overlay .row {
+    display: flex; justify-content: space-between; align-items: end;
+    gap: 24px;
+    margin-top: 16px;
+  }
+  .class-card .price {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    opacity: 0.85;
+    white-space: nowrap;
+  }
+  .class-card .arr {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: var(--paper);
+    color: var(--ink);
+    display: inline-flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.4s var(--ease);
+  }
+  .class-card:hover .arr { background: var(--accent); transform: rotate(-45deg); }
+
+  /* ---------- Schedule (modern timeline) ---------- */
+  .schedule {
+    background: var(--ink); color: var(--paper);
+    padding: var(--section) 0;
+  }
+  .schedule h2 { color: var(--paper); }
+  .schedule h2 em { color: var(--accent); }
+  .schedule .head {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: end;
+    margin-bottom: 48px;
+  }
+  .schedule .legend { display: flex; gap: 20px; flex-wrap: wrap; font-size: 13px; justify-self: end; }
+  .schedule .legend .key { display: flex; align-items: center; gap: 8px; opacity: 0.7; }
+  .schedule .legend .sw { width: 8px; height: 8px; border-radius: 50%; }
+  .week-tabs { display: flex; gap: 4px; margin-bottom: 32px; padding-bottom: 16px; border-bottom: 1px solid rgba(245,241,234,0.1); overflow-x: auto; }
+  .week-tabs button {
+    padding: 12px 20px;
+    font-size: 13px; font-weight: 400;
+    color: var(--paper); opacity: 0.4;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    transition: all 0.3s var(--ease);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .week-tabs button:hover { opacity: 0.8; border-color: rgba(245,241,234,0.15); }
+  .week-tabs button.active { opacity: 1; background: var(--accent); color: var(--ink); border-color: var(--accent); }
+  .week-tabs button .day {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    margin-bottom: 4px;
+    opacity: 0.7;
+  }
+  .timeline {
+    position: relative;
+  }
+  .slot {
+    display: grid;
+    grid-template-columns: 110px 1fr 1fr 130px 56px;
+    gap: 24px; align-items: center;
+    padding: 28px 0;
+    border-bottom: 1px solid rgba(245,241,234,0.08);
+    transition: padding 0.4s var(--ease), background 0.4s var(--ease);
+    cursor: pointer;
+    position: relative;
+  }
+  .slot::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 0;
+    background: var(--accent);
+    transition: width 0.5s var(--ease);
+  }
+  .slot:hover { padding-left: 24px; }
+  .slot:hover::before { width: 4px; }
+  .slot .time {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 300;
+    letter-spacing: -0.01em;
+    font-variation-settings: "opsz" 72;
+  }
+  .slot .name { font-family: 'Fraunces', serif; font-size: 26px; font-weight: 300; letter-spacing: -0.015em; line-height: 1.1; }
+  .slot .level { font-size: 13px; opacity: 0.55; margin-top: 4px; }
+  .slot .teacher { font-size: 14px; opacity: 0.85; display: flex; align-items: center; gap: 12px; }
+  .slot .teacher .av { width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0; overflow: hidden; }
+  .slot .teacher .av img { width: 100%; height: 100%; object-fit: cover; }
+  .slot .pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .pill::before { content: ''; width: 6px; height: 6px; border-radius: 50%; }
+  .pill.classical { background: rgba(217,119,87,0.15); color: var(--accent); }
+  .pill.classical::before { background: var(--accent); }
+  .pill.contemp { background: rgba(91,107,79,0.18); color: #9eaa92; }
+  .pill.contemp::before { background: #9eaa92; }
+  .pill.kids { background: rgba(232,184,168,0.18); color: var(--rose); }
+  .pill.kids::before { background: var(--rose); }
+  .pill.open { background: rgba(245,241,234,0.12); color: var(--paper); }
+  .pill.open::before { background: var(--paper); }
+  .slot .book {
+    width: 44px; height: 44px; border-radius: 50%;
+    border: 1px solid rgba(245,241,234,0.2);
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.4s var(--ease);
+  }
+  .slot:hover .book { background: var(--accent); border-color: var(--accent); color: var(--ink); transform: rotate(-45deg); }
+
+  /* ---------- Quote / featured spread ---------- */
+  .quote-band {
+    background: var(--paper-warm);
+    color: var(--ink);
+    padding: var(--section) 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .quote-band .grid {
+    display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 80px; align-items: center;
+  }
+  .quote-band blockquote {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(32px, 4vw, 56px);
+    line-height: 1.15;
+    font-weight: 300;
+    letter-spacing: -0.025em;
+    font-variation-settings: "opsz" 144;
+  }
+  .quote-band blockquote em { font-style: italic; color: var(--accent); }
+  .quote-band .att { margin-top: 40px; font-size: 14px; font-weight: 500; }
+  .quote-band .att .role { display: block; font-weight: 400; opacity: 0.6; margin-top: 4px; font-size: 13px; }
+  .quote-band .img-wrap { aspect-ratio: 4/5; position: relative; overflow: hidden; border-radius: 4px; }
+  .quote-band .img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* ---------- Teachers ---------- */
+  .teachers { background: var(--paper); padding: var(--section) 0; }
+  .teachers .head {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: end;
+    margin-bottom: 56px;
+  }
+  .teachers .head .right { justify-self: end; }
+  .teacher-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .teacher-card { cursor: pointer; }
+  .teacher-card .img {
+    aspect-ratio: 3/4;
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px;
+    background: #1a1a1a;
+  }
+  .teacher-card .img img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    filter: grayscale(0.3);
+    transition: filter 0.6s var(--ease), transform 1.2s var(--ease);
+  }
+  .teacher-card:hover .img img { filter: grayscale(0); transform: scale(1.04); }
+  .teacher-card .name {
+    font-family: 'Fraunces', serif;
+    font-size: 26px;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    margin-top: 20px;
+    line-height: 1;
+  }
+  .teacher-card .name em { font-style: italic; color: var(--accent); }
+  .teacher-card .role {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.55;
+    margin-top: 8px;
+  }
+  .teacher-card .tags { display: flex; gap: 6px; margin-top: 14px; flex-wrap: wrap; }
+  .teacher-card .tags span {
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(13,13,13,0.15);
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.05em;
+  }
+
+  /* ---------- Tuition ---------- */
+  .tuition { background: var(--paper); padding: var(--section) 0; }
+  .tuition .head {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: end;
+    margin-bottom: 56px;
+  }
+  .tuition .head p { max-width: 420px; color: rgba(13,13,13,0.7); font-size: 16px; line-height: 1.6; }
+  .tuition .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .plan {
+    border: 1px solid rgba(13,13,13,0.12);
+    border-radius: 12px;
+    padding: 36px 32px;
+    display: flex; flex-direction: column;
+    transition: all 0.5s var(--ease);
+    background: var(--paper);
+  }
+  .plan:hover { border-color: var(--ink); transform: translateY(-4px); }
+  .plan.featured { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .plan .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.6;
+  }
+  .plan h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 36px;
+    font-weight: 300;
+    margin-top: 8px;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    font-variation-settings: "opsz" 144;
+  }
+  .plan h3 em { font-style: italic; color: var(--accent); }
+  .plan .price-block { margin: 28px 0; padding: 20px 0; border-top: 1px solid currentColor; border-bottom: 1px solid currentColor; opacity: 0.95; }
+  .plan .price-block .amt {
+    font-family: 'Fraunces', serif;
+    font-size: 64px;
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    font-variation-settings: "opsz" 144;
+  }
+  .plan .price-block .amt .cur {
+    font-size: 28px;
+    vertical-align: top;
+    opacity: 0.6;
+    margin-right: 4px;
+  }
+  .plan .price-block .amt .per {
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    opacity: 0.6;
+  }
+  .plan .price-block .desc {
+    font-size: 12px;
+    opacity: 0.6;
+    margin-top: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.05em;
+  }
+  .plan ul { list-style: none; margin-bottom: 32px; flex: 1; }
+  .plan ul li {
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(13,13,13,0.08);
+    font-size: 14px;
+    display: flex; gap: 10px; align-items: start;
+  }
+  .plan.featured ul li { border-bottom-color: rgba(245,241,234,0.1); }
+  .plan ul li::before { content: '+'; opacity: 0.5; flex-shrink: 0; font-family: 'JetBrains Mono', monospace; }
+  .plan.featured ul li::before { color: var(--accent); opacity: 1; }
+  .plan .btn { justify-content: center; margin-top: auto; }
+
+  /* ---------- Events ---------- */
+  .events { background: var(--paper-warm); padding: var(--section) 0; }
+  .events .head {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 60px; align-items: end; margin-bottom: 56px;
+  }
+  .events .head .right { justify-self: end; }
+  .events-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; }
+  .events-list { display: flex; flex-direction: column; }
+  .event {
+    display: grid; grid-template-columns: 110px 1fr auto;
+    gap: 24px; align-items: center;
+    padding: 32px 0;
+    border-top: 1px solid rgba(13,13,13,0.12);
+    transition: padding 0.4s var(--ease);
+    cursor: pointer;
+  }
+  .event:hover { padding-left: 12px; }
+  .event:last-child { border-bottom: 1px solid rgba(13,13,13,0.12); }
+  .event .date {
+    font-family: 'Fraunces', serif;
+  }
+  .event .date .d {
+    font-size: 56px;
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    font-variation-settings: "opsz" 144;
+  }
+  .event .date .m {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    opacity: 0.6;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 4px;
+  }
+  .event .body h4 {
+    font-family: 'Fraunces', serif;
+    font-size: 26px;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .event .body .sub { font-size: 13px; opacity: 0.6; margin-top: 6px; }
+  .event .arrow {
+    width: 44px; height: 44px; border-radius: 50%;
+    border: 1px solid rgba(13,13,13,0.2);
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.4s var(--ease);
+  }
+  .event:hover .arrow { background: var(--ink); color: var(--paper); border-color: var(--ink); transform: rotate(-45deg); }
+  .feature-card {
+    border-radius: 4px;
+    overflow: hidden;
+    background: var(--ink);
+    color: var(--paper);
+    display: flex;
+    flex-direction: column;
+  }
+  .feature-card .img {
+    aspect-ratio: 1/1;
+    position: relative;
+    overflow: hidden;
+  }
+  .feature-card .img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+  .feature-card:hover .img img { transform: scale(1.04); }
+  .feature-card .meta { padding: 32px; flex: 1; display: flex; flex-direction: column; }
+  .feature-card .meta .eyebrow { color: var(--accent); }
+  .feature-card .meta h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 32px;
+    font-weight: 300;
+    margin-top: 12px;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .feature-card .meta h3 em { font-style: italic; color: var(--accent); }
+  .feature-card .meta p { margin-top: 16px; font-size: 14px; opacity: 0.8; line-height: 1.6; flex: 1; }
+
+  /* ---------- CTA / form ---------- */
+  .cta-band {
+    background: var(--ink); color: var(--paper);
+    padding: var(--section) 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-band::before {
+    content: 'A';
+    position: absolute;
+    right: -8%; top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 80vh;
+    line-height: 0.8;
+    color: rgba(217,119,87,0.06);
+    z-index: 0;
+    pointer-events: none;
+  }
+  .cta-band .grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 80px; align-items: center; position: relative; z-index: 2; }
+  .cta-band h2 { color: var(--paper); }
+  .cta-band h2 em { color: var(--accent); }
+  .cta-band p { margin-top: 20px; opacity: 0.75; max-width: 440px; line-height: 1.6; }
+  .cta-band .info {
+    margin-top: 40px;
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+    font-size: 14px;
+    opacity: 0.85;
+  }
+  .cta-band .info .col .lbl {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.5;
+    margin-bottom: 8px;
+    display: block;
+  }
+  .form {
+    display: flex; flex-direction: column; gap: 14px;
+    background: rgba(245,241,234,0.04);
+    padding: 32px; border-radius: 16px;
+    border: 1px solid rgba(245,241,234,0.1);
+    backdrop-filter: blur(8px);
+  }
+  .form .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .form input, .form select {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(245,241,234,0.2);
+    padding: 14px 4px;
+    color: var(--paper);
+    font-size: 15px;
+    font-family: inherit;
+    outline: none;
+    border-radius: 0;
+    transition: border-color 0.3s var(--ease);
+  }
+  .form input::placeholder { color: rgba(245,241,234,0.4); }
+  .form input:focus, .form select:focus { border-bottom-color: var(--accent); }
+  .form select option { color: var(--ink); }
+  .form .btn { margin-top: 12px; justify-content: center; }
+  .form .agree { font-size: 11px; opacity: 0.5; line-height: 1.5; margin-top: 4px; }
+
+  /* ---------- Footer ---------- */
+  footer.site {
+    background: var(--ink); color: var(--paper);
+    padding: 80px 0 32px;
+    border-top: 1px solid rgba(245,241,234,0.08);
+  }
+  footer .top {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr 1fr;
+    gap: 40px;
+    padding-bottom: 64px;
+    border-bottom: 1px solid rgba(245,241,234,0.1);
+  }
+  footer .word-mark {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(72px, 9vw, 128px);
+    font-weight: 300;
+    letter-spacing: -0.04em;
+    line-height: 0.85;
+    font-variation-settings: "opsz" 144;
+  }
+  footer .word-mark em { color: var(--accent); font-style: italic; }
+  footer .col h5 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    opacity: 0.5;
+    margin-bottom: 20px;
+  }
+  footer .col ul { list-style: none; }
+  footer .col ul li { padding: 6px 0; font-size: 14px; opacity: 0.85; transition: all 0.3s var(--ease); cursor: pointer; }
+  footer .col ul li:hover { color: var(--accent); padding-left: 4px; }
+  footer .col p { font-size: 13px; opacity: 0.7; line-height: 1.7; }
+  footer .bottom {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 24px; flex-wrap: wrap; gap: 16px;
+    font-size: 12px; opacity: 0.55;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.05em;
+  }
+  footer .bottom .links { display: flex; gap: 24px; }
+
+  /* ---------- Tweaks panel container handled by component ---------- */
+
+  /* ---------- Density mode ---------- */
+  body.density-compact { --section: 80px; }
+  body.density-airy { --section: 160px; }
+
+  /* ---------- Motion mode ---------- */
+  body.motion-reduced .reveal,
+  body.motion-reduced .word-reveal > span,
+  body.motion-reduced .img-reveal img {
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  body.motion-reduced .img-reveal::after { display: none; }
+  body.motion-reduced .strip .track,
+  body.motion-reduced .topbar .scroll-band { animation: none; }
+  body.motion-reduced .eyebrow::before { animation: none; }
+  body.motion-rich .strip .track { animation-duration: 30s; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 1080px) {
+    .about-grid, .quote-band .grid, .cta-band .grid, .events-grid,
+    .classes-head, .schedule .head, .teachers .head, .tuition .head, .events .head { grid-template-columns: 1fr; }
+    .class-grid .class-card { grid-column: span 6; }
+    .class-grid .class-card.feature { grid-column: span 12; }
+    .teacher-grid { grid-template-columns: repeat(2, 1fr); }
+    .tuition .grid { grid-template-columns: 1fr; }
+    footer .top { grid-template-columns: 1fr 1fr; }
+    .nav-links { display: none; }
+    .hero-bottom { grid-template-columns: 1fr; gap: 32px; }
+    .hero-stats { justify-content: flex-start; }
+    .hero-ctas { justify-self: start; }
+    .image-stack .ph:nth-child(2),
+    .image-stack .ph:nth-child(3) { margin-top: 0; }
+    .about-text { position: static; }
+  }
+  @media (max-width: 640px) {
+    :root { --pad: 20px; --section: 80px; }
+    .class-grid .class-card { grid-column: span 12; }
+    .teacher-grid, footer .top { grid-template-columns: 1fr; }
+    .slot { grid-template-columns: 80px 1fr 56px; }
+    .slot .level, .slot .teacher, .slot .pill { display: none; }
+    .strip .track { font-size: 24px; gap: 32px; }
+    .hero-display .l2 { padding-left: 0; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Cursor glow -->
+  <div class="cursor-glow" id="cursor-glow"></div>
+
+  <!-- Top utility bar -->
+  <div class="topbar">
+    <div class="container row">
+      <div class="scroll-band" style="flex: 1; overflow: hidden;">
+        <span>Plazas abiertas curso 2026/27</span>
+        <span class="dot"></span>
+        <span>Prueba una clase gratis</span>
+        <span class="dot"></span>
+        <span>Las Arenas · Getxo</span>
+        <span class="dot"></span>
+        <span>Desde 2008</span>
+        <span class="dot"></span>
+        <span>Plazas abiertas curso 2026/27</span>
+        <span class="dot"></span>
+        <span>Prueba una clase gratis</span>
+        <span class="dot"></span>
+        <span>Las Arenas · Getxo</span>
+        <span class="dot"></span>
+        <span>Desde 2008</span>
+      </div>
+      <div class="lang">
+        <a href="/v1" style="padding:4px 10px; opacity:0.55; font-size:11px; font-family:'JetBrains Mono', monospace; letter-spacing:0.08em; text-transform:uppercase; transition:opacity .2s; border:1px solid rgba(245,241,234,0.18); border-radius:999px; margin-right:12px;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.55">Ver V1 →</a>
+        <button>EN</button>
+        <button class="active">ES</button>
+        <button>EU</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main nav -->
+  <nav class="main">
+    <div class="container row">
+      <a href="#" class="logo">
+        <span class="mark">A</span>
+        <span class="word"><em>Allegro</em></span>
+      </a>
+      <div class="nav-links">
+        <a href="#about">Estudio</a>
+        <a href="#classes">Disciplinas</a>
+        <a href="#schedule">Horarios</a>
+        <a href="#teachers">Equipo</a>
+        <a href="#events">Calendario</a>
+        <a href="#cta">Contacto</a>
+      </div>
+      <div class="nav-cta">
+        <a href="#cta" class="btn btn-primary">Prueba gratis <span class="arr">→</span></a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero" id="hero">
+    <div class="hero-bg" id="hero-bg">
+      <img src="https://images.unsplash.com/photo-1518834107812-67b0b7c58434?w=1800&q=80" alt="Bailarina en la barra" id="hero-bg-img" />
+    </div>
+    <div class="container hero-inner" style="position: relative; z-index: 2;">
+      <div class="hero-grid">
+        <div class="hero-eyebrow reveal">
+          <div class="eyebrow">Escuela de danza · Las Arenas</div>
+          <div class="meta">
+            <span>Est. 2008</span>
+            <span>Bizkaia, ES</span>
+            <span>RAD · Vaganova</span>
+          </div>
+        </div>
+
+        <h1 class="display hero-display">
+          <span class="word-reveal" style="--reveal-delay: 100ms"><span class="l1">Donde el cuerpo</span></span><br/>
+          <span class="word-reveal" style="--reveal-delay: 250ms">
+            <span class="l2">aprende a <em>escuchar</em> la música.</span>
+          </span>
+        </h1>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="hero-bottom">
+        <p class="hero-lede reveal" style="--reveal-delay: 700ms">
+          Una pequeña escuela de ballet clásico y danza contemporánea para alumnas y alumnos desde los 4 años hasta adultos. Enseñamos despacio, con cariño y rigor — ocho terms al año, dos recitales, y un estudio que huele suavemente a colofonía.
+        </p>
+
+        <div class="hero-stats reveal" style="--reveal-delay: 900ms">
+          <div class="stat"><div class="num" data-count="18"><em>18</em></div><div class="lbl">Años</div></div>
+          <div class="stat"><div class="num" data-count="240">240<span style="color:var(--accent)">+</span></div><div class="lbl">Alumnas</div></div>
+          <div class="stat"><div class="num" data-count="9">9</div><div class="lbl">Profes</div></div>
+        </div>
+
+        <div class="hero-ctas reveal" style="--reveal-delay: 1100ms">
+          <a href="#schedule" class="btn btn-primary">Ver horarios <span class="arr">→</span></a>
+          <a href="#about" class="btn btn-outline">Sobre nosotras</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Marquee strip -->
+  <div class="strip">
+    <div class="track">
+      <span>Ballet clásico</span>
+      <span class="star"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8 5.8 21.3l2.4-7.4L2 9.4h7.6z"/></svg></span>
+      <span>Pointe</span>
+      <span class="star"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8 5.8 21.3l2.4-7.4L2 9.4h7.6z"/></svg></span>
+      <span>Contemporáneo</span>
+      <span class="star"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8 5.8 21.3l2.4-7.4L2 9.4h7.6z"/></svg></span>
+      <span>Barre</span>
+      <span class="star"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8 5.8 21.3l2.4-7.4L2 9.4h7.6z"/></svg></span>
+      <span>Repertorio</span>
+      <span class="star"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8 5.8 21.3l2.4-7.4L2 9.4h7.6z"/></svg></span>
+      <span>Adultas</span>
+      <span class="star"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8 5.8 21.3l2.4-7.4L2 9.4h7.6z"/></svg></span>
+      <!-- repeat -->
+      <span>Ballet clásico</span>
+      <span class="star"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8 5.8 21.3l2.4-7.4L2 9.4h7.6z"/></svg></span>
+      <span>Pointe</span>
+      <span class="star"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8 5.8 21.3l2.4-7.4L2 9.4h7.6z"/></svg></span>
+      <span>Contemporáneo</span>
+      <span class="star"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8 5.8 21.3l2.4-7.4L2 9.4h7.6z"/></svg></span>
+      <span>Barre</span>
+      <span class="star"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8 5.8 21.3l2.4-7.4L2 9.4h7.6z"/></svg></span>
+      <span>Repertorio</span>
+      <span class="star"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8 5.8 21.3l2.4-7.4L2 9.4h7.6z"/></svg></span>
+      <span>Adultas</span>
+      <span class="star"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8 5.8 21.3l2.4-7.4L2 9.4h7.6z"/></svg></span>
+    </div>
+  </div>
+
+  <!-- About -->
+  <section class="section about" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text">
+          <div class="eyebrow reveal">El estudio</div>
+          <h2 class="section-title reveal" style="margin-top: 24px;">Una escuela<br/>pequeña con<br/>profesoras<br/><em>pacientes.</em></h2>
+          <p class="body reveal" style="--reveal-delay: 200ms">
+            Allegro es una escuela de barrio. Trabajamos con grupos pequeños — nunca más de catorce alumnas — para que cada bailarina reciba <em>una corrección por su nombre</em>.
+          </p>
+          <p class="body-small reveal" style="--reveal-delay: 300ms">
+            Nuestra pedagogía se apoya en el syllabus RAD con cross-training contemporáneo, y nuestras alumnas mayores preparan audiciones vocacionales por toda Europa. No competimos. Hacemos dos muestras de estudio al año, donde los padres traen flores y las más pequeñas se olvidan de la coreografía delante de todo el mundo. Es, lo prometemos, lo mejor.
+          </p>
+          <div style="margin-top: 40px;">
+            <a href="#" class="btn btn-outline reveal" style="--reveal-delay: 400ms">Conoce nuestra historia <span class="arr">→</span></a>
+          </div>
+        </div>
+        <div class="image-stack">
+          <div class="ph reveal img-reveal"><img src="https://images.unsplash.com/photo-1535525153412-5a42439a210d?w=700&q=80" alt="Estudio uno" /></div>
+          <div class="ph reveal img-reveal" style="--reveal-delay: 150ms"><img src="https://images.unsplash.com/photo-1547153760-18fc86324498?w=700&q=80" alt="Ensayo adagio" /></div>
+          <div class="ph reveal img-reveal" style="--reveal-delay: 300ms"><img src="https://images.unsplash.com/photo-1583468982228-19f19164aee2?w=700&q=80" alt="Estiramientos" /></div>
+          <div class="ph reveal img-reveal" style="--reveal-delay: 450ms"><img src="https://images.unsplash.com/photo-1508807526345-15e9b5f4eaff?w=700&q=80" alt="Fundadora" /></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Classes -->
+  <section class="section classes" id="classes">
+    <div class="container">
+      <div class="classes-head">
+        <div>
+          <div class="eyebrow reveal">Disciplinas</div>
+          <h2 class="section-title reveal" style="margin-top: 16px;">Seis cosas que<br/>enseñamos, y nada<br/>que no sepamos<br/><em>enseñar.</em></h2>
+        </div>
+        <div class="right">
+          <p class="reveal" style="--reveal-delay: 200ms">
+            Cada programa funciona en ciclos de ocho semanas. Las alumnas pueden empezar a cualquier edad — aunque la mayoría empiezan pequeñas, y se quedan mucho tiempo.
+          </p>
+        </div>
+      </div>
+
+      <div class="filter-row reveal" id="filters">
+        <button class="chip active" data-f="all">Todas</button>
+        <button class="chip" data-f="classical">Clásico</button>
+        <button class="chip" data-f="contemp">Contemporáneo</button>
+        <button class="chip" data-f="kids">Niñas</button>
+        <button class="chip" data-f="adult">Adultas</button>
+      </div>
+
+      <div class="class-grid" id="class-grid">
+        <article class="class-card feature reveal" data-cat="classical">
+          <div class="img">
+            <img src="https://images.unsplash.com/photo-1518834107812-67b0b7c58434?w=1200&q=80" alt="Pre-profesional" />
+            <span class="age mono">EDAD 12+</span>
+            <div class="img-overlay">
+              <div class="title">Pre-profesional <em>track</em></div>
+              <div class="desc">Cinco clases técnicas semanales, más pointe, variaciones y repertorio. Por audición.</div>
+              <div class="row">
+                <div class="price">€ 280 · mes</div>
+                <div class="arr"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13L13 3M13 3H6M13 3V10"/></svg></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="class-card reveal" data-cat="kids" style="--reveal-delay: 100ms">
+          <div class="img">
+            <img src="https://images.unsplash.com/photo-1583468982228-19f19164aee2?w=700&q=80" alt="Petite Allegro" />
+            <span class="age mono">4–6</span>
+            <div class="img-overlay">
+              <div class="title">Petite <em>Allegro</em></div>
+              <div class="desc">Pre-ballet para las más pequeñas. Una clase semanal, 45 min.</div>
+              <div class="row">
+                <div class="price">€ 48 · mes</div>
+                <div class="arr"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13L13 3M13 3H6M13 3V10"/></svg></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="class-card reveal" data-cat="classical" style="--reveal-delay: 200ms">
+          <div class="img">
+            <img src="https://images.unsplash.com/photo-1571997478779-2adcbbe9ab2f?w=700&q=80" alt="Ballet graduado" />
+            <span class="age mono">7–11</span>
+            <div class="img-overlay">
+              <div class="title">Ballet <em>graduado</em></div>
+              <div class="desc">Syllabus RAD, Grados 1 al 4. Dos veces por semana.</div>
+              <div class="row">
+                <div class="price">€ 92 · mes</div>
+                <div class="arr"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13L13 3M13 3H6M13 3V10"/></svg></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="class-card reveal" data-cat="contemp" style="--reveal-delay: 300ms">
+          <div class="img">
+            <img src="https://images.unsplash.com/photo-1547153760-18fc86324498?w=700&q=80" alt="Contemporáneo" />
+            <span class="age mono">14+</span>
+            <div class="img-overlay">
+              <div class="title">Contemporáneo <em>I &amp; II</em></div>
+              <div class="desc">Técnica release. Floorwork, peso y respiración.</div>
+              <div class="row">
+                <div class="price">€ 64 · mes</div>
+                <div class="arr"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13L13 3M13 3H6M13 3V10"/></svg></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="class-card reveal" data-cat="classical" style="--reveal-delay: 400ms">
+          <div class="img">
+            <img src="https://images.unsplash.com/photo-1535525153412-5a42439a210d?w=700&q=80" alt="Pointe" />
+            <span class="age mono">13+</span>
+            <div class="img-overlay">
+              <div class="title">Pointe</div>
+              <div class="desc">Solo por invitación. Fuerza, tobillo y pies silenciosos.</div>
+              <div class="row">
+                <div class="price">€ 56 · mes</div>
+                <div class="arr"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13L13 3M13 3H6M13 3V10"/></svg></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="class-card reveal" data-cat="adult" style="--reveal-delay: 500ms">
+          <div class="img">
+            <img src="https://images.unsplash.com/photo-1524594152303-9fd13543fe6e?w=700&q=80" alt="Adultas" />
+            <span class="age mono">ADULTAS</span>
+            <div class="img-overlay">
+              <div class="title">Adultas <em>open</em></div>
+              <div class="desc">Clase clásica para adultas. Todos los niveles.</div>
+              <div class="row">
+                <div class="price">€ 14 · drop-in</div>
+                <div class="arr"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13L13 3M13 3H6M13 3V10"/></svg></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="class-card reveal" data-cat="contemp" style="--reveal-delay: 600ms">
+          <div class="img">
+            <img src="https://images.unsplash.com/photo-1519791883288-dc8bd696e667?w=700&q=80" alt="Repertorio" />
+            <span class="age mono">15+</span>
+            <div class="img-overlay">
+              <div class="title">Repertorio</div>
+              <div class="desc">Variaciones del canon clásico, más obra original.</div>
+              <div class="row">
+                <div class="price">€ 72 · mes</div>
+                <div class="arr"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13L13 3M13 3H6M13 3V10"/></svg></div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Schedule -->
+  <section class="section schedule" id="schedule">
+    <div class="container">
+      <div class="head">
+        <div>
+          <div class="eyebrow reveal" style="color: var(--accent);">Horario semanal</div>
+          <h2 class="section-title reveal" style="margin-top: 16px;">Esta semana<br/>en el <em>estudio.</em></h2>
+        </div>
+        <div class="legend reveal" style="--reveal-delay: 200ms">
+          <div class="key"><span class="sw" style="background: var(--accent);"></span>Clásico</div>
+          <div class="key"><span class="sw" style="background: #9eaa92;"></span>Contemporáneo</div>
+          <div class="key"><span class="sw" style="background: var(--rose);"></span>Niñas</div>
+        </div>
+      </div>
+
+      <div class="week-tabs reveal">
+        <button class="active"><span class="day">LUN</span>13</button>
+        <button><span class="day">MAR</span>14</button>
+        <button><span class="day">MIÉ</span>15</button>
+        <button><span class="day">JUE</span>16</button>
+        <button><span class="day">VIE</span>17</button>
+        <button><span class="day">SÁB</span>18</button>
+        <button><span class="day">DOM</span>19</button>
+      </div>
+
+      <div class="timeline">
+        <div class="slot reveal">
+          <div class="time">16:00</div>
+          <div><div class="name">Petite Allegro</div><div class="level">Pre-ballet · Estudio Dos</div></div>
+          <div class="teacher"><span class="av"><img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=120&q=80" alt="Mireia" /></span>Mireia Esquerra</div>
+          <div><span class="pill kids">Niñas</span></div>
+          <div class="book">→</div>
+        </div>
+        <div class="slot reveal" style="--reveal-delay: 80ms">
+          <div class="time">17:15</div>
+          <div><div class="name">Ballet graduado · Grado 2</div><div class="level">RAD · Estudio Uno</div></div>
+          <div class="teacher"><span class="av"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=120&q=80" alt="Lucas" /></span>Lucas Aramburu</div>
+          <div><span class="pill classical">Clásico</span></div>
+          <div class="book">→</div>
+        </div>
+        <div class="slot reveal" style="--reveal-delay: 160ms">
+          <div class="time">18:30</div>
+          <div><div class="name">Técnica pre-profesional</div><div class="level">Avanzado · Estudio Uno</div></div>
+          <div class="teacher"><span class="av"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=120&q=80" alt="Anya" /></span>Anya Vidal</div>
+          <div><span class="pill classical">Clásico</span></div>
+          <div class="book">→</div>
+        </div>
+        <div class="slot reveal" style="--reveal-delay: 240ms">
+          <div class="time">19:00</div>
+          <div><div class="name">Contemporáneo II</div><div class="level">Intermedio · Estudio Dos</div></div>
+          <div class="teacher"><span class="av"><img src="https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=120&q=80" alt="Tomás" /></span>Tomás Iriarte</div>
+          <div><span class="pill contemp">Contemporáneo</span></div>
+          <div class="book">→</div>
+        </div>
+        <div class="slot reveal" style="--reveal-delay: 320ms">
+          <div class="time">20:30</div>
+          <div><div class="name">Adultas · open class</div><div class="level">Drop-in · Estudio Uno</div></div>
+          <div class="teacher"><span class="av"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=120&q=80" alt="Anya" /></span>Anya Vidal</div>
+          <div><span class="pill open">Abierta</span></div>
+          <div class="book">→</div>
+        </div>
+      </div>
+
+      <div class="reveal" style="margin-top: 40px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+        <p style="opacity: 0.55; font-size: 13px; font-family: 'JetBrains Mono', monospace; letter-spacing: 0.05em;">5 de 38 clases semanales — horario completo en matrícula.</p>
+        <a href="#" class="btn btn-outline-light">Descargar horario PDF <span class="arr">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quote band -->
+  <section class="quote-band">
+    <div class="container">
+      <div class="grid">
+        <div class="img-wrap reveal img-reveal"><img src="https://images.unsplash.com/photo-1516834474-48c0abc2a902?w=900&q=80" alt="Directora corrigiendo" /></div>
+        <div>
+          <div class="eyebrow reveal" style="margin-bottom: 32px;">Una nota de la directora</div>
+          <blockquote class="reveal" style="--reveal-delay: 150ms">
+            No formamos estrellas. Formamos <em>alumnas</em> — personas que saben escuchar, caer, y volver a probar la misma frase el martes.
+          </blockquote>
+          <div class="att reveal" style="--reveal-delay: 300ms">
+            Anya Vidal
+            <span class="role">Directora artística · Fundadora, 2008</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Teachers -->
+  <section class="section teachers" id="teachers">
+    <div class="container">
+      <div class="head">
+        <div>
+          <div class="eyebrow reveal">Equipo</div>
+          <h2 class="section-title reveal" style="margin-top: 16px;">Nueve personas<br/>que aman este<br/><em>oficio.</em></h2>
+        </div>
+        <div class="right reveal" style="--reveal-delay: 200ms">
+          <a href="#" class="btn btn-outline">Conoce al equipo completo <span class="arr">→</span></a>
+        </div>
+      </div>
+
+      <div class="teacher-grid">
+        <article class="teacher-card reveal img-reveal">
+          <div class="img"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=600&q=80" alt="Anya Vidal" /></div>
+          <div class="name">Anya <em>Vidal</em></div>
+          <div class="role">Directora · Fundadora</div>
+          <div class="tags"><span>RAD · CBTS</span><span>20 años</span></div>
+        </article>
+        <article class="teacher-card reveal img-reveal" style="--reveal-delay: 100ms">
+          <div class="img"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600&q=80" alt="Lucas Aramburu" /></div>
+          <div class="name">Lucas <em>Aramburu</em></div>
+          <div class="role">Clásico sénior · Boys'</div>
+          <div class="tags"><span>Vaganova</span><span>12 años</span></div>
+        </article>
+        <article class="teacher-card reveal img-reveal" style="--reveal-delay: 200ms">
+          <div class="img"><img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=600&q=80" alt="Mireia Esquerra" /></div>
+          <div class="name">Mireia <em>Esquerra</em></div>
+          <div class="role">Pre-ballet · Grados 1–3</div>
+          <div class="tags"><span>RAD</span><span>9 años</span></div>
+        </article>
+        <article class="teacher-card reveal img-reveal" style="--reveal-delay: 300ms">
+          <div class="img"><img src="https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=600&q=80" alt="Tomás Iriarte" /></div>
+          <div class="name">Tomás <em>Iriarte</em></div>
+          <div class="role">Contemporáneo · Repertorio</div>
+          <div class="tags"><span>Cunningham</span><span>14 años</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tuition -->
+  <section class="section tuition" id="tuition">
+    <div class="container">
+      <div class="head">
+        <div>
+          <div class="eyebrow reveal">Matrícula</div>
+          <h2 class="section-title reveal" style="margin-top: 16px;">Tres formas<br/>de <em>matricularse.</em></h2>
+        </div>
+        <div class="right">
+          <p class="reveal" style="--reveal-delay: 200ms">
+            Todos los planes incluyen acceso al estudio en horario libre, dos entradas para el recital por trimestre, y un set de ropa de práctica.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="plan reveal">
+          <div class="label">Plan A</div>
+          <h3>Una <em>disciplina</em></h3>
+          <div class="price-block">
+            <div class="amt"><span class="cur">€</span>64<span class="per"> / mes</span></div>
+            <div class="desc">Mensual · cancela cualquier trimestre</div>
+          </div>
+          <ul>
+            <li>Una clase a la semana, 75 min</li>
+            <li>Una disciplina (clásico o contemporáneo)</li>
+            <li>Una muestra de estudio al año</li>
+            <li>Vestuario incluido</li>
+          </ul>
+          <a href="#cta" class="btn btn-outline">Matricularme <span class="arr">→</span></a>
+        </div>
+
+        <div class="plan featured reveal" style="--reveal-delay: 100ms">
+          <div class="label" style="color: var(--accent);">Plan B · más elegido</div>
+          <h3>Trimestre <em>completo</em></h3>
+          <div class="price-block">
+            <div class="amt"><span class="cur">€</span>148<span class="per"> / mes</span></div>
+            <div class="desc">Mensual · trimestres de 8 semanas</div>
+          </div>
+          <ul>
+            <li>Tres clases a la semana</li>
+            <li>Clásico y contemporáneo</li>
+            <li>Dos recitales al año</li>
+            <li>Una privada gratis por trimestre</li>
+            <li>Ropa de práctica incluida</li>
+          </ul>
+          <a href="#cta" class="btn btn-primary">Matricularme <span class="arr">→</span></a>
+        </div>
+
+        <div class="plan reveal" style="--reveal-delay: 200ms">
+          <div class="label">Plan C</div>
+          <h3>Pre-pro <em>track</em></h3>
+          <div class="price-block">
+            <div class="amt"><span class="cur">€</span>280<span class="per"> / mes</span></div>
+            <div class="desc">Por audición · solo septiembre</div>
+          </div>
+          <ul>
+            <li>Cinco clases técnicas semanales</li>
+            <li>Pointe, variaciones, repertorio</li>
+            <li>Evaluaciones trimestrales</li>
+            <li>Coaching de audiciones</li>
+            <li>Dos recitales + una gira</li>
+          </ul>
+          <a href="#cta" class="btn btn-outline">Audicionar <span class="arr">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Events -->
+  <section class="section events" id="events">
+    <div class="container">
+      <div class="head">
+        <div>
+          <div class="eyebrow reveal">Calendario</div>
+          <h2 class="section-title reveal" style="margin-top: 16px;">Lo que viene<br/><em>pronto.</em></h2>
+        </div>
+        <div class="right reveal" style="--reveal-delay: 200ms">
+          <a href="#" class="btn btn-outline">Ver todo el calendario <span class="arr">→</span></a>
+        </div>
+      </div>
+
+      <div class="events-grid">
+        <div class="events-list">
+          <article class="event reveal">
+            <div class="date"><div class="d">22</div><div class="m">May</div></div>
+            <div class="body"><h4>Recital de primavera · Muestra</h4><div class="sub">Dos pases, 17:00 y 19:30 · Estudio Uno</div></div>
+            <div class="arrow">→</div>
+          </article>
+          <article class="event reveal" style="--reveal-delay: 80ms">
+            <div class="date"><div class="d">06</div><div class="m">Jun</div></div>
+            <div class="body"><h4>Open House · Clases de prueba</h4><div class="sub">Clases gratis para edades 4–adultas</div></div>
+            <div class="arrow">→</div>
+          </article>
+          <article class="event reveal" style="--reveal-delay: 160ms">
+            <div class="date"><div class="d">14</div><div class="m">Jun</div></div>
+            <div class="body"><h4>Audiciones pre-pro otoño '26</h4><div class="sub">Para entrar en años 9–13 · por solicitud</div></div>
+            <div class="arrow">→</div>
+          </article>
+          <article class="event reveal" style="--reveal-delay: 240ms">
+            <div class="date"><div class="d">02</div><div class="m">Jul</div></div>
+            <div class="body"><h4>Intensivo de verano · Semana uno</h4><div class="sub">5 días · clásico, contemporáneo, repertorio · 12+</div></div>
+            <div class="arrow">→</div>
+          </article>
+          <article class="event reveal" style="--reveal-delay: 320ms">
+            <div class="date"><div class="d">09</div><div class="m">Sep</div></div>
+            <div class="body"><h4>Comienza el curso de otoño</h4><div class="sub">Trimestre de ocho semanas · matrícula cierra 5 sep</div></div>
+            <div class="arrow">→</div>
+          </article>
+        </div>
+
+        <article class="feature-card reveal img-reveal" style="--reveal-delay: 200ms">
+          <div class="img"><img src="https://images.unsplash.com/photo-1545959570-a94084071b5d?w=900&q=80" alt="Recital" /></div>
+          <div class="meta">
+            <div class="eyebrow">Destacado · Recital</div>
+            <h3>Las <em>horas</em>, y otras pequeñas danzas</h3>
+            <p>
+              Nuestra muestra de primavera reúne trabajos de todos los grados — desde la pieza "el jardín" de las de cuatro años hasta una variación de Petipa por nuestras pre-pros de último año. Entradas gratis para familias; el resto, donativo.
+            </p>
+            <div style="margin-top: 24px;">
+              <a href="#" class="btn btn-primary">Reservar entrada <span class="arr">→</span></a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA / form -->
+  <section class="cta-band" id="cta">
+    <div class="container">
+      <div class="grid">
+        <div>
+          <div class="eyebrow reveal" style="color: var(--accent);">Reserva una clase de prueba</div>
+          <h2 class="section-title reveal" style="margin-top: 24px;">Ven a bailar<br/>una vez.<br/>Después <em>decides.</em></h2>
+          <p class="reveal" style="--reveal-delay: 200ms">
+            Las clases de prueba son gratis y duran aproximadamente una hora. Vienes con ropa cómoda. Nosotras nos ocupamos del resto, incluyendo una infusión después si te apetece charlar con la profesora.
+          </p>
+          <div class="info reveal" style="--reveal-delay: 300ms">
+            <div class="col">
+              <span class="lbl">Llamar</span>
+              676 61 06 37
+            </div>
+            <div class="col">
+              <span class="lbl">Visitar</span>
+              C/ Las Mercedes 25 · Getxo
+            </div>
+            <div class="col">
+              <span class="lbl">Email</span>
+              allegroballet.contacto<br/>@gmail.com
+            </div>
+          </div>
+        </div>
+
+        <form class="form reveal" style="--reveal-delay: 200ms" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Enviado — nos vemos pronto ✓';">
+          <div class="row2">
+            <input type="text" placeholder="Nombre" required />
+            <input type="text" placeholder="Apellido" required />
+          </div>
+          <input type="email" placeholder="Correo electrónico" required />
+          <input type="tel" placeholder="Teléfono (opcional)" />
+          <select required>
+            <option value="">¿Qué clase quieres probar?</option>
+            <option>Petite Allegro · 4–6 años</option>
+            <option>Ballet graduado · 7–11 años</option>
+            <option>Contemporáneo I &amp; II · 14+</option>
+            <option>Adultas open · drop-in</option>
+            <option>Pre-profesional · audición</option>
+            <option>No estoy segura — aconséjame</option>
+          </select>
+          <button type="submit" class="btn btn-primary">Solicitar prueba gratis <span class="arr">→</span></button>
+          <p class="agree">Al enviar aceptas que te contactemos para concertar fechas. Nunca compartimos tus datos.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site">
+    <div class="container">
+      <div class="top">
+        <div>
+          <div class="word-mark">Allegro<br/><em>Ballet.</em></div>
+          <p style="margin-top: 32px; max-width: 320px;">
+            Una pequeña escuela de ballet clásico y danza contemporánea. Ocho terms al año, dos recitales, y un estudio que huele suavemente a colofonía.
+          </p>
+        </div>
+        <div class="col">
+          <h5>Estudio</h5>
+          <ul>
+            <li>Sobre nosotras</li>
+            <li>Equipo</li>
+            <li>El espacio</li>
+            <li>Galería</li>
+            <li>Prensa</li>
+          </ul>
+        </div>
+        <div class="col">
+          <h5>Disciplinas</h5>
+          <ul>
+            <li>Petite Allegro</li>
+            <li>Ballet graduado</li>
+            <li>Contemporáneo</li>
+            <li>Pre-profesional</li>
+            <li>Adultas</li>
+          </ul>
+        </div>
+        <div class="col">
+          <h5>Visita</h5>
+          <p>
+            C/ Las Mercedes 25<br/>
+            48930 Getxo, Bizkaia<br/><br/>
+            Lun–Vie · 16:00–22:00<br/>
+            Sáb · 09:00–14:00<br/>
+            Dom · cerrado
+          </p>
+        </div>
+      </div>
+      <div class="bottom">
+        <div>© 2008–2026 Allegro Ballet Studio</div>
+        <div class="links">
+          <a href="#">Privacidad</a>
+          <a href="#">Cookies</a>
+          <a href="#">Instagram ↗</a>
+          <a href="#">Facebook ↗</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+<script>
+  // ============== Filter chips ==============
+  const chips = document.querySelectorAll('#filters .chip');
+  const cards = document.querySelectorAll('#class-grid .class-card');
+  chips.forEach(chip => chip.addEventListener('click', () => {
+    chips.forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    const f = chip.dataset.f;
+    cards.forEach(card => {
+      const show = f === 'all' || card.dataset.cat === f;
+      card.style.display = show ? '' : 'none';
+    });
+  }));
+
+  // ============== Week tab toggle ==============
+  document.querySelectorAll('.week-tabs button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.week-tabs button').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+  }));
+
+  // ============== Lang toggle ==============
+  document.querySelectorAll('.topbar .lang button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.topbar .lang button').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+  }));
+
+  // ============== Scroll reveal ==============
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        const wr = entry.target.querySelectorAll('.word-reveal, .img-reveal');
+        wr.forEach(el => el.classList.add('in'));
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+  document.querySelectorAll('.reveal, .word-reveal, .img-reveal').forEach(el => io.observe(el));
+
+  // Fallback: anything already in the viewport on load gets revealed immediately
+  // (covers embed contexts where IO fails to fire for elements in initial view)
+  requestAnimationFrame(() => {
+    const vh = window.innerHeight;
+    document.querySelectorAll('.reveal, .word-reveal, .img-reveal').forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (r.top < vh && r.bottom > 0) el.classList.add('in');
+    });
+  });
+  // Belt-and-suspenders: after 800ms reveal anything still hidden but in view
+  setTimeout(() => {
+    const vh = window.innerHeight;
+    document.querySelectorAll('.reveal:not(.in), .word-reveal:not(.in), .img-reveal:not(.in)').forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (r.top < vh + 100) el.classList.add('in');
+    });
+  }, 800);
+
+  // ============== Cursor glow on hero ==============
+  const glow = document.getElementById('cursor-glow');
+  const hero = document.getElementById('hero');
+  let glowX = 0, glowY = 0, targetX = 0, targetY = 0;
+  hero.addEventListener('mousemove', (e) => {
+    targetX = e.clientX;
+    targetY = e.clientY;
+    glow.style.opacity = '1';
+  });
+  hero.addEventListener('mouseleave', () => { glow.style.opacity = '0'; });
+  function animateGlow() {
+    glowX += (targetX - glowX) * 0.1;
+    glowY += (targetY - glowY) * 0.1;
+    glow.style.transform = `translate(${glowX}px, ${glowY}px) translate(-50%, -50%)`;
+    requestAnimationFrame(animateGlow);
+  }
+  animateGlow();
+
+  // ============== Animated number counters ==============
+  const numEls = document.querySelectorAll('[data-count]');
+  const numIo = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !entry.target.dataset.counted) {
+        entry.target.dataset.counted = '1';
+        const target = parseInt(entry.target.dataset.count, 10);
+        const html = entry.target.innerHTML;
+        const dur = 1400;
+        const start = performance.now();
+        const tick = (t) => {
+          const p = Math.min((t - start) / dur, 1);
+          const eased = 1 - Math.pow(1 - p, 3);
+          const cur = Math.floor(target * eased);
+          entry.target.innerHTML = html.replace(/(\d+)/, cur.toString());
+          if (p < 1) requestAnimationFrame(tick);
+          else entry.target.innerHTML = html;
+        };
+        requestAnimationFrame(tick);
+      }
+    });
+  }, { threshold: 0.4 });
+  numEls.forEach(el => numIo.observe(el));
+
+  // ============== Magnetic CTAs ==============
+  document.querySelectorAll('.btn-primary').forEach(btn => {
+    btn.addEventListener('mousemove', (e) => {
+      const r = btn.getBoundingClientRect();
+      const x = e.clientX - r.left - r.width / 2;
+      const y = e.clientY - r.top - r.height / 2;
+      btn.style.transform = `translate(${x * 0.15}px, ${y * 0.2}px)`;
+    });
+    btn.addEventListener('mouseleave', () => {
+      btn.style.transform = '';
+    });
+  });
+
+</script>
+
+</body>
+</html>
